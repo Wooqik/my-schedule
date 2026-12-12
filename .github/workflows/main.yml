@@ -8,7 +8,6 @@ on:
 jobs:
   update:
     runs-on: ubuntu-latest
-    
     steps:
     - name: Checkout
       uses: actions/checkout@v4
@@ -17,16 +16,11 @@ jobs:
       run: |
         GROUP="ИС-61"
         FOUND=false
-        
-        for i in 0 1 2 3 4 5; do
-          DATE=$(date -d "+${i} days" +%Y-%m-%d)
-          echo "Проверяю $DATE..."
-          
+        # Сначала сегодня и вперёд, потом назад
+        for i in 0 1 2 3 4 5 -1 -2 -3 -4 -5 -6 -7; do
+          DATE=$(date -d "${i} days" +%Y-%m-%d)
           RESPONSE=$(curl -s "https://nktkoc.ru/nkt/api/schedule_get.php?date=${DATE}&group=${GROUP}")
-          echo "Ответ: $RESPONSE"
-          
           COUNT=$(echo "$RESPONSE" | grep -o '"groups_count":[0-9]*' | grep -o '[0-9]*')
-          
           if [ "$COUNT" != "0" ]; then
             echo "$RESPONSE" > schedule.json
             echo "✅ Нашёл расписание на $DATE"
@@ -34,9 +28,8 @@ jobs:
             break
           fi
         done
-        
         if [ "$FOUND" = false ]; then
-          echo '{"group":"ИС-61","date":"none","classes":[]}' > schedule.json
+          echo '{"date":"none","groups_count":0,"groups":[]}' > schedule.json
         fi
 
     - name: Commit and push
