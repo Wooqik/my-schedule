@@ -2,7 +2,7 @@ name: Update Schedule
 
 on:
   schedule:
-    - cron: '0 23 * * *'
+    - cron: '0 0,3,6,9,12,15,18,21 * * *'
   workflow_dispatch:
 
 jobs:
@@ -12,30 +12,40 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v4
 
-    - name: Download schedule
+    - name: Download groups and schedule
       run: |
-        GROUP="ИС-61"
-        FOUND=false
-        # Сначала сегодня и вперёд, потом назад
-        for i in 0 1 2 3 4 5 -1 -2 -3 -4 -5 -6 -7; do
-          DATE=$(date -d "${i} days" +%Y-%m-%d)
-          RESPONSE=$(curl -s "https://nktkoc.ru/nkt/api/schedule_get.php?date=${DATE}&group=${GROUP}")
+        # 1. Скачиваем список всех групп
+        GROUPS_JSON=$(curl -s "https://nktkoc.ru/nkt/api/schedule_groups.php")
+        echo "$GROUPS_JSON" > groups.json
+        echo "✅ Скачан список групп"
+        
+        # 2. Скачиваем расписание на 7 дней вперёд для ИС-61 (по умолчанию)
+        DEFAULT_GROUP="ИС-61"
+        echo '[' > schedule.json
+        FIRST=true
+        
+        for i in 0 1 2 3 4 5 6; do
+          DATE=$(date -d "+${i} days" +%Y-%m-%d)
+          RESPONSE=$(curl -s "https://nktkoc.ru/nkt/api/schedule_get.php?date=${DATE}&group=${DEFAULT_GROUP}")
           COUNT=$(echo "$RESPONSE" | grep -o '"groups_count":[0-9]*' | grep -o '[0-9]*')
+          
           if [ "$COUNT" != "0" ]; then
-            echo "$RESPONSE" > schedule.json
-            echo "✅ Нашёл расписание на $DATE"
-            FOUND=true
-            break
+            if [ "$FIRST" = true ]; then
+              FIRST=false
+            else
+              echo ',' >> schedule.json
+            fi
+            echo "$RESPONSE" >> schedule.json
           fi
         done
-        if [ "$FOUND" = false ]; then
-          echo '{"date":"none","groups_count":0,"groups":[]}' > schedule.json
-        fi
+        
+        echo ']' >> schedule.json
+        echo "✅ Скачано расписание на 7 дней"
 
     - name: Commit and push
       run: |
         git config user.name "github-actions"
         git config user.email "actions@github.com"
-        git add schedule.json
+        git add -A
         git diff --quiet && git diff --staged --quiet || git commit -m "📚 Автообновление $(date +%Y-%m-%d)"
         git push
