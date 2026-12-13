@@ -3,32 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Установка виджетов НКТ</title>
+<title>Виджеты расписания НКТ</title>
 <style>
-body { background: #0a0a0a; color: white; font-family: -apple-system; padding: 20px; max-width: 500px; margin: 0 auto; }
-h1 { font-size: 22px; }
-.step { background: #1C1C1E; border-radius: 12px; padding: 16px; margin-bottom: 12px; }
-.btn { display: block; padding: 14px; background: #0A84FF; color: white; border-radius: 10px; text-decoration: none; text-align: center; font-weight: bold; }
+body{background:#0a0a0a;color:white;font-family:-apple-system;padding:20px;max-width:500px;margin:0 auto}
+h1{font-size:22px}
+.sub{color:#8E8E93;font-size:14px;margin-bottom:20px}
+.step{background:#1C1C1E;border-radius:12px;padding:16px;margin-bottom:12px}
+.num{color:#FF9F0A;font-weight:bold;font-size:12px;margin-bottom:6px}
+.t{font-weight:bold;font-size:16px;margin-bottom:10px}
+.btn{display:block;padding:14px;background:#0A84FF;color:white;border-radius:10px;text-decoration:none;text-align:center;font-weight:bold}
+.btn.g{background:#30D158}
+.note{color:#8E8E93;font-size:13px;margin-top:14px;line-height:1.5}
 </style>
 </head>
 <body>
 <h1>📚 Виджеты расписания НКТ</h1>
+<p class="sub">Сначала 1 раз установи загрузчик, потом жми кнопки — виджеты поставятся сами.</p>
 
 <div class="step">
-<p><b>1. Виджет "Сегодня"</b></p>
-<a class="btn" href="scriptable:///add?scriptName=Расписание&scriptURL=https://raw.githubusercontent.com/Wooqik/my-schedule/main/scripts/widget_today.js">⬇ Установить</a>
+<div class="num">ШАГ 0 · один раз</div>
+<div class="t">🔧 Загрузчик скриптов</div>
+<a class="btn g" href="https://raw.githubusercontent.com/Wooqik/my-schedule/main/scripts/import.js" target="_blank">Открыть код загрузчика</a>
+<p class="note">Нажми → в Safari зажми код → Выбрать всё → Копировать → открой Scriptable → «+» → вставь → назови <b>Import-Script</b> → Done.</p>
 </div>
 
 <div class="step">
-<p><b>2. Виджет "Неделя"</b></p>
-<a class="btn" href="scriptable:///add?scriptName=Полное расписание&scriptURL=https://raw.githubusercontent.com/Wooqik/my-schedule/main/scripts/widget_week.js">⬇ Установить</a>
+<div class="num">ШАГ 1</div>
+<div class="t">📅 Расписание (сегодня)</div>
+<a class="btn" href="https://open.scriptable.app/run/Import-Script?url=https%3A%2F%2Fraw.githubusercontent.com%2FWooqik%2Fmy-schedule%2Fmain%2Fscripts%2Fwidget_today.js&name=%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5">⬇ Установить</a>
 </div>
 
 <div class="step">
-<p><b>3. Виджет "Группа"</b></p>
-<a class="btn" href="scriptable:///add?scriptName=Выбрать группу&scriptURL=https://raw.githubusercontent.com/Wooqik/my-schedule/main/scripts/widget_group.js">⬇ Установить</a>
+<div class="num">ШАГ 2</div>
+<div class="t">📋 Полное расписание (неделя)</div>
+<a class="btn" href="https://open.scriptable.app/run/Import-Script?url=https%3A%2F%2Fraw.githubusercontent.com%2FWooqik%2Fmy-schedule%2Fmain%2Fscripts%2Fwidget_week.js&name=%D0%9F%D0%BE%D0%BB%D0%BD%D0%BE%D0%B5%20%D1%80%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5">⬇ Установить</a>
 </div>
 
-<p style="color:#8E8E93;font-size:13px;">После установки — добавь виджеты на рабочий стол: зажми экран → + → Scriptable</p>
+<div class="step">
+<div class="num">ШАГ 3</div>
+<div class="t">👥 Выбрать группу</div>
+<a class="btn" href="https://open.scriptable.app/run/Import-Script?url=https%3A%2F%2Fraw.githubusercontent.com%2FWooqik%2Fmy-schedule%2Fmain%2Fscripts%2Fwidget_group.js&name=%D0%92%D1%8B%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%83">⬇ Установить</a>
+</div>
+
+<p class="note">⚠️ В Scriptable → Настройки → <b>iCloud</b> должно быть включено (иначе загрузчик не сможет сохранить скрипт).<br>После установки трёх скриптов: добавь виджеты на рабочий стол (зажми экран → + → Scriptable) и выбери группу.</p>
 </body>
 </html>
